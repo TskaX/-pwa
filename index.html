@@ -13,6 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
+:root{--gap-top:env(safe-area-inset-top,0px);--gap-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: one-column phone-first ledger; a passbook-style balance card on top, tabbed sections below, floating add button */
 :root{
   --bg:#EEF2EF; --surface:#FFFFFF; --sunk:#F5F8F6; --ink:#16231F; --muted:#5E6E68; --line:#D9E1DD;
@@ -38,12 +39,12 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:env(safe-area-inset-top,0px) calc(140px + env(safe-area-inset-bottom,0px));margin:0;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:var(--gap-top) calc(140px + var(--gap-bottom));margin:0;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
 img{max-width:100%}
 input,select{font-size:16px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--gap-top);z-index:10;background:var(--bg)}
 .app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -76,7 +77,7 @@ button{cursor:pointer}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14px}
 
 /* tabs */
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:var(--gap-top);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}
 .tabs button{background:none;border:0;padding:8px 4px;border-radius:8px;color:var(--muted);font-weight:500}
 .tabs button[aria-selected="true"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 -2px 0 var(--accent)}
 
@@ -150,20 +151,20 @@ button{cursor:pointer}
 .toggle{display:flex;align-items:center;gap:8px;font-size:14px}
 .note{font-size:13px;color:var(--muted)}
 
-@media (display-mode:standalone){body{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}.fab{bottom:max(24px,calc(16px + env(safe-area-inset-bottom,0px)))}}
-.fab{position:fixed;right:max(20px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;
+@media (display-mode:standalone){body{padding-bottom:calc(180px + var(--gap-bottom))}.fab{bottom:max(24px,calc(16px + var(--gap-bottom)))}}
+.fab{position:fixed;right:max(20px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(20px + var(--gap-bottom));z-index:6;
   background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:14px 22px;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 
 .scrim{position:fixed;inset:0;height:100%;z-index:20;background:rgba(10,20,16,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--surface);width:100%;max-width:560px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px 18px 0 0;
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:calc(100% - 16px - var(--gap-top));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px 18px 0 0;
   padding:18px max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 @media (min-width:640px){.scrim{align-items:center}.sheet{border-radius:18px}}
 .sheet h2{margin:0;font-size:18px}
 .amt-in{font-family:var(--f-num);font-size:32px;font-weight:600;border:0;border-bottom:2px solid var(--line);background:none;padding:4px 0;width:100%;font-variant-numeric:tabular-nums}
 .amt-in:focus{outline:none;border-color:var(--accent)}
 .amt-in.ex{color:var(--expense)} .amt-in.in{color:var(--accent)}
-.sheet-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;background:var(--surface);border-top:1px solid var(--line);margin-top:auto;padding:12px 0 max(20px,calc(12px + env(safe-area-inset-bottom,0px)))}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px}
+.sheet-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;background:var(--surface);border-top:1px solid var(--line);margin-top:auto;padding:12px 0 max(20px,calc(12px + var(--gap-bottom)))}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--gap-bottom));z-index:30;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px}
 @media (max-width:420px){.rows{grid-template-columns:1fr}.rows div:nth-child(even){padding-left:4px;border-left:0}.rows div:nth-child(odd){padding-right:4px}.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -396,7 +397,7 @@ function vSettings(){
    <button class="btn pri" data-act="backup">備份資料</button>
    <button class="btn" data-act="import">從備份還原</button>
    <button class="btn" data-act="export">匯出 CSV（Excel 可開）</button>
-   <button class="btn danger" data-act="wipe">清除全部資料</button></div></div>`;
+   <button class="btn danger" data-act="wipe">清除全部資料</button></div><p class="note" style="margin:12px 0 0">App 版本 v5</p></div>`;
 }
 
 /* ---------- sheet ---------- */
@@ -515,7 +516,16 @@ function backupNudge(){const s=setOf();const has=S.tx.size>0;let msg='';
     if(days===null&&S.tx.size>=20)msg='你已經記了不少筆，建議先備份一次，以免換手機時資料遺失。';
     else if(days!==null&&days>=30)msg=`距離上次備份已經 ${days} 天了。`;}
   $('#backupMsg').textContent=msg;$('#backupBanner').hidden=!msg}
+function fitSystemBars(){
+  const root=document.documentElement;root.style.removeProperty('--gap-top');root.style.removeProperty('--gap-bottom');
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(pr);
+  const cs=getComputedStyle(pr),t=parseFloat(cs.paddingTop)||0,b=parseFloat(cs.paddingBottom)||0;pr.remove();
+  const sh=window.innerHeight>window.innerWidth?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
+  const underBars=window.innerHeight>=sh-2;
+  if(underBars&&t===0&&b===0&&/Android/i.test(navigator.userAgent)){root.style.setProperty('--gap-top','32px');root.style.setProperty('--gap-bottom','52px')}
+}
 function boot(){
+  fitSystemBars();window.addEventListener('resize',()=>setTimeout(fitSystemBars,150));
   loadLocal();S.ready=true;render();postRecurring();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();postRecurring()}});
