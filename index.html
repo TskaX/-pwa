@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>口袋帳本</title>
 <meta name="theme-color" content="#0D6A56">
 <meta name="mobile-web-app-capable" content="yes">
@@ -150,7 +150,7 @@ button{cursor:pointer}
 .toggle{display:flex;align-items:center;gap:8px;font-size:14px}
 .note{font-size:13px;color:var(--muted)}
 
-@media (display-mode:standalone){body{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}.fab{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+@media (display-mode:standalone){body{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}.fab{bottom:max(24px,calc(16px + env(safe-area-inset-bottom,0px)))}}
 .fab{position:fixed;right:max(20px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;
   background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:14px 22px;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 
@@ -162,7 +162,7 @@ button{cursor:pointer}
 .amt-in{font-family:var(--f-num);font-size:32px;font-weight:600;border:0;border-bottom:2px solid var(--line);background:none;padding:4px 0;width:100%;font-variant-numeric:tabular-nums}
 .amt-in:focus{outline:none;border-color:var(--accent)}
 .amt-in.ex{color:var(--expense)} .amt-in.in{color:var(--accent)}
-.sheet-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;background:var(--surface);border-top:1px solid var(--line);margin-top:auto;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;background:var(--surface);border-top:1px solid var(--line);margin-top:auto;padding:12px 0 max(20px,calc(12px + env(safe-area-inset-bottom,0px)))}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px}
 @media (max-width:420px){.rows{grid-template-columns:1fr}.rows div:nth-child(even){padding-left:4px;border-left:0}.rows div:nth-child(odd){padding-right:4px}.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
